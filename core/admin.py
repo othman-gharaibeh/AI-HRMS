@@ -3,11 +3,32 @@ from django.contrib import admin
 from .models import (
     Candidate,
     Department,
+    AnswerEvaluation,
+    InterviewAnswer,
+    InterviewSession,
     InterviewQuestionSet,
     JobPosition,
     Resume,
     ScreeningResult,
 )
+
+@admin.register(InterviewSession)
+class InterviewSessionAdmin(admin.ModelAdmin):
+    list_display = ["candidate", "job_position", "status", "current_index", "created_at"]
+    search_fields = ["candidate__full_name", "candidate_number", "job_position__title"]
+    list_filter = ["status", "created_at"]
+
+
+@admin.register(InterviewAnswer)
+class InterviewAnswerAdmin(admin.ModelAdmin):
+    list_display = ["session", "order", "category", "answered_at"]
+    list_filter = ["category", "answered_at"]
+
+
+@admin.register(AnswerEvaluation)
+class AnswerEvaluationAdmin(admin.ModelAdmin):
+    list_display = ["session", "interview_score", "final_score", "final_recommendation", "generated_at"]
+    list_filter = ["final_recommendation", "generated_at"]
 
 
 @admin.register(Department)

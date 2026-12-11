@@ -1,0 +1,27 @@
+answer_evaluation_task:
+  description: >
+    Inputs:
+    **job_title:** {job_title}
+    **job_description:** {job_description}
+    **required_skills:** {required_skills}
+    **screening_report:** {screening_report}
+    **qa_pairs:** {qa_pairs}
+
+    Evaluate each written candidate answer fairly and objectively.
+    Score each answer from 0 to 10 using only what the candidate wrote.
+    Empty, very short, or off-topic answers score low. Never invent experience.
+    Verify whether answers confirm strengths and close missing skills identified
+    in the screening report. Output an interview_score from 0 to 100.
+    The final recommendation must be exactly "hire", "hold", or "reject".
+  expected_output: >
+    Raw JSON object (no markdown fences, starting directly with {) with this
+    exact structure:
+    {
+      "answers": [{"order": 1, "score": 7, "comment": "one sentence"}],
+      "interview_score": 72,
+      "strengths": ["..."],
+      "concerns": ["..."],
+      "recommendation": "hire | hold | reject",
+      "summary": "two or three sentences"
+    }
+  agent: answer_evaluator

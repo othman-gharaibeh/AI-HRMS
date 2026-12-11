@@ -6,19 +6,19 @@ from core.tools import basic_llm
 @CrewBase
 class InterviewQuestionCrew:
     agents_config = "config/agents.yaml"
-    tasks_config = "config/tasks.yaml"
+    tasks_config = "config/task.yaml"
 
     @agent
     def interview_question_generator(self):
         return Agent(
-            config=self.agents_config('interview_question_generator'),
+            config=self.agents_config["interview_question_generator"],
             verbose=True,
             llm=basic_llm,
         )
     @task
     def interview_question_task(self):
         return Task(
-            config=self.tasks_config('interview_question_task'),
+            config=self.tasks_config["interview_question_task"],
             
         )
 

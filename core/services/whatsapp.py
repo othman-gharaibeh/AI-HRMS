@@ -126,6 +126,7 @@ class WhatsAppService:
                         invite_text,
                     )
                 except Exception as exc:
+                    InterviewSessionService.cancel_invite(session)
                     return f"⚠️ Invite not delivered: {exc}"
                 return (
                     f"Interview sent to {candidate.full_name} "

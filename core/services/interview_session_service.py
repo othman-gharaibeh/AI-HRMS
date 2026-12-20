@@ -91,6 +91,17 @@ class InterviewSessionService:
         )
         return session, invite_text
 
+    @staticmethod
+    def cancel_invite(session: InterviewSession) -> None:
+        with transaction.atomic():
+            locked_session = InterviewSession.objects.select_for_update().get(
+                pk=session.pk
+            )
+            if locked_session.status == "invited":
+                locked_session.status = "cancelled"
+                locked_session.save(update_fields=["status"])
+            session.status = locked_session.status
+
     @classmethod
     def find_active_session(cls, from_number: str) -> Optional[InterviewSession]:
         normalized = cls.normalize_phone(from_number)
@@ -163,6 +174,8 @@ class InterviewSessionService:
 
     @staticmethod
     def evaluate(session: InterviewSession) -> AnswerEvaluation:
+        if session.status == "evaluated":
+            raise ValueError("Interview session has already been evaluated.")
         if session.status != "completed":
             raise ValueError("Interview session is not completed.")
         from core.flows.interview_evaluation.flow import InterviewEvaluationFlow

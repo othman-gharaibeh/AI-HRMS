@@ -60,6 +60,10 @@ class InterviewEvaluationFlow(Flow[InterviewEvaluationState]):
 
     def _persist(self, session: InterviewSession) -> AnswerEvaluation:
         report = self.state.evaluation_output or {}
+        if "error" in report:
+            raise ValueError(
+                f"Answer evaluation failed: {report['error']}"
+            )
         try:
             interview_score = max(0.0, min(100.0, float(report.get("interview_score", 0))))
         except (TypeError, ValueError):

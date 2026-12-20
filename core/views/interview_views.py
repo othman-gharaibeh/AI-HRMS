@@ -42,8 +42,7 @@ def send_interview(request):
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
 
-    data = InterviewSessionSerializer(session).data
-    response = {"session": data, "invite_text": invite_text}
+    response = {"invite_text": invite_text}
     if WhatsAppService.can_send():
         try:
             WhatsAppService.send(
@@ -51,7 +50,9 @@ def send_interview(request):
                 invite_text,
             )
         except Exception as exc:
+            InterviewSessionService.cancel_invite(session)
             response["warning"] = f"Invite not delivered: {exc}"
+    response["session"] = InterviewSessionSerializer(session).data
     return Response(response, status=status.HTTP_201_CREATED)
 
 
